@@ -1,0 +1,30 @@
+# Сборки и временные файлы
+/dist/
+**/target/
+**/bin/
+**/obj/
+**/__pycache__/
+*.pdb
+*.tmp
+
+# Внутренние заметки и отчёты проверок
+/.zcode/
+/tools/**/runs/
+
+# Крупные бинарные файлы, не нужные для сборки Rust-версии
+/assets/ffmpeg.exe
+/assets/tinyasr.dll
+/assets/licenses/ffmpeg/
+
+# Клоны и модели upstream TinyASR: в репозитории хранится только исходный код движка
+/native/vendor/tinyasr/.git/
+/native/vendor/tinyasr/models/
+/native/build-win-x64.sh
+/native/checksums.sha256
+
+# Прежняя .NET-версия оставлена локально для отката
+/src/
+/tests/
+/TinyAsrApp.slnx
+/tools/PasteSmoke/
+/tools/UiSmoke/

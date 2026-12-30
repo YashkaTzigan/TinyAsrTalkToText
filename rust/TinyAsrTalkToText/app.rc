@@ -1,0 +1,22 @@
+1 ICON "assets/mic.ico"
+1 VERSIONINFO
+FILEVERSION 3,2,0,0
+PRODUCTVERSION 3,2,0,0
+FILETYPE 1
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904B0"
+    BEGIN
+      VALUE "FileDescription", "TinyAsrTalkToText - local dictation and transcription\0"
+      VALUE "OriginalFilename", "TinyAsrTalkToText.exe\0"
+      VALUE "ProductName", "TinyAsrTalkToText\0"
+      VALUE "ProductVersion", "3.2.0\0"
+      VALUE "FileVersion", "3.2.0\0"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x0409, 1200
+  END
+END

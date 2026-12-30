@@ -1,0 +1,46 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'">
+<!-- Local model of LexicalChatInput: nested text, no textarea or native Edit. -->
+<div contenteditable="true" role="textbox" data-lexical-editor="true" data-testid="v4-composer-input"><p><span data-lexical-text="true">до[]после</span></p></div>
+<div contenteditable="true" role="textbox"></div>
+<script>
+const nameToken = '@NAME@', mode = '@CASE@';
+let [first, second] = document.querySelectorAll('div');
+if (mode === 'password' || mode === 'readonly' || mode === 'textarea') {
+    const field = document.createElement(mode === 'textarea' ? 'textarea' : 'input');
+    if (mode === 'password') field.type = 'password';
+    field.readOnly = mode === 'readonly';
+    field.value = first.textContent;
+    first.replaceWith(field);
+    first = field;
+} else if (mode === 'plaintext') {
+    first.contentEditable = 'plaintext-only';
+    first.setAttribute('aria-multiline', 'true');
+} else if (mode === 'empty') {
+    first.firstChild.replaceChildren(document.createElement('br'));
+}
+let switched = false, unexpected = false;
+const reject = ['password', 'readonly', 'switch', 'back'].includes(mode);
+function status() {
+    const value = first.value ?? first.textContent;
+    const expected = mode === 'empty' ? '@TEXT@' : 'до[@TEXT@]после';
+    const target = switched && mode === 'switch' ? second : first;
+    const active = document.hasFocus() && document.activeElement === target;
+    if (second.textContent || (reject && value !== 'до[]после')) unexpected = true;
+    document.title = nameToken + '-' + (unexpected ? 'unexpected-input' : !active ? 'inactive' :
+        value === expected && !reject ? 'pass' : switched ? 'ready-switched' : 'ready');
+}
+first.focus();
+if (first.setSelectionRange) first.setSelectionRange(3, 3);
+else if (mode !== 'empty') getSelection().collapse(first.querySelector('span').firstChild, 3);
+if (mode === 'switch' || mode === 'back') setTimeout(() => {
+    second.focus();
+    if (document.activeElement !== second) return;
+    switched = true;
+    if (mode === 'back') setTimeout(() => { first.focus(); status(); }, 150);
+    status();
+}, 4200);
+document.addEventListener('input', status);
+setInterval(status, 30);
+</script>
